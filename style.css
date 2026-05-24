@@ -1,0 +1,167 @@
+:root {
+    --main-pink: #ff4b6b;
+    --dark-blue: #2c3e50;
+    --soft-bg: #fff5f6;
+    --shadow: rgba(255, 75, 107, 0.15);
+}
+
+body {
+    background-color: var(--soft-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 15px;
+    direction: rtl;
+    box-sizing: border-box;
+}
+
+/* تنسيق الشاشة الافتتاحية */
+.welcome-screen {
+    background: #fffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px var(--shadow);
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid rgba(255, 75, 107, 0.1);
+    box-sizing: border-box;
+    transition: all 0.5s ease-in-out;
+}
+
+.welcome-content h2 {
+    color: var(--main-pink);
+    font-size: 24px;
+    margin: 0 0 10px 0;
+    font-weight: 800;
+}
+
+.welcome-content p {
+    color: #7f0c8d;
+    font-size: 19px;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+}
+
+.welcome-img-container {
+    width: 100%;
+    height: 250px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    border: 1px solid #ffe3e7;
+}
+
+.welcome-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #e5f0fa; /* نفس درجة اللون السماوي لخلية الميم */
+}
+
+
+/* زرار البداية الاحترافي */
+.start-btn {
+    background: var(--main-pink);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 75, 107, 0.3);
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 75, 107, 0.4);
+}
+
+/* التحكم في إخفاء وإظهار العناصر */
+.card-container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px var(--shadow);
+    padding: 30px 25px;
+    text-align: center;
+    border: 1px solid rgba(255, 75, 107, 0.1);
+    box-sizing: border-box;
+    transition: all 0.5s ease-in-out;
+}
+
+.hidden-card {
+    display: none;
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.fade-out {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+/* باقي التنسيقات المعتمدة والمحسنة للعداد */
+.header-zone h2 { color: var(--main-pink); font-size: 22px; margin: 0 0 8px 0; font-weight: 800; }
+.header-zone p { color: #7fc8d; font-size: 14px; margin: 0 0 25px 0; }
+/* صندوق عرض المحتوى - إزالة الارتفاع الثابت وجعله يتمدد حسب الصورة */
+.meme-display {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    border: 1px solid #ffe3e7;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.01);
+}
+
+/* حاوية الصورة - جعلها مرنة وتتحكم فيها أبعاد الصورة الطبيعية */
+.img-container {
+    width: 100%;
+    max-height: 260px; /* أقصى ارتفاع مسموح بيه عشان الميمز الطويلة متبوظش الصفحة */
+    background-color: #fdfafb; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding-top: 15px; /* مسافة جمالية خفيفة من الأعلى */
+}
+
+/* ضبط الصورة لمنع التمطيط والالتزام بالوزن الطبيعي */
+.img-container img {
+    max-width: 90%; /* سحب حواف الصورة قليلاً عن الأطراف لإعطاء مظهر كارت أنيق */
+    max-height: 240px;
+    object-fit: contain;
+    width: auto;
+    height: auto;
+    border-radius: 16px; /* انحناء بسيط لحواف الصورة يعطي لمسة عصرية */
+}
+
+/* نص الكوميكس - يلتصق بالصورة مباشرة ويتحرك معها */
+.meme-text {
+    padding: 15px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--dark-blue);
+    background: #ffffff;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.percentage-label { font-size: 54px; font-weight: 900; color: var(--main-pink); margin-bottom: 15px; font-family: 'Arial Black', sans-serif; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 10px; background: #ffd0d6; outline: none; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--main-pink); cursor: pointer; box-shadow: 0 4px 10px rgba(255, 75, 107, 0.4); }
+.range-span { display: flex; justify-content: space-between; margin-top: 12px; }
+.badge { background: #fff0f2; color: var(--main-pink); padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+.trigger-animation { animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+@keyframes popIn { 0% { opacity: 0; transform: scale(0.94); } 100% { opacity: 1; transform: scale(1); } }
+.celebrate { animation: shakeCelebrate 0.5s ease infinite alternate; }
+@keyframes shakeCelebrate { 0% { transform: rotate(-1deg); } 100% { transform: rotate(1deg); } }
